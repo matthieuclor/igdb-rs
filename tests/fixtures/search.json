@@ -1,0 +1,4 @@
+[
+  { "id": 501, "name": "The Legend of Zelda: A Link to the Past", "alternative_name": "Zelda no Densetsu", "description": "Action adventure.", "published_at": 690681600, "game": { "id": 1026, "name": "The Legend of Zelda: A Link to the Past" } },
+  { "id": 502, "name": "Super Nintendo Entertainment System", "platform": 19, "character": null, "collection": { "id": 106, "name": "The Legend of Zelda" }, "theme": 1 }
+]

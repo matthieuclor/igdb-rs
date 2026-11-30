@@ -1,0 +1,24 @@
+use igdb_rs::Query;
+use serde_json::Value;
+
+endpoint!(games: "/v4/games", "games", client => client.games().query(&Query::new()));
+endpoint!(covers: "/v4/covers", "images", client => client.covers().query(&Query::new()));
+endpoint!(artworks: "/v4/artworks", "images", client => client.artworks().query(&Query::new()));
+endpoint!(screenshots: "/v4/screenshots", "images", client => client.screenshots().query(&Query::new()));
+endpoint!(platform_logos: "/v4/platform_logos", "images", client => client.platform_logos().query(&Query::new()));
+endpoint!(platforms: "/v4/platforms", "platforms", client => client.platforms().query(&Query::new()));
+endpoint!(genres: "/v4/genres", "named", client => client.genres().query(&Query::new()));
+endpoint!(themes: "/v4/themes", "named", client => client.themes().query(&Query::new()));
+endpoint!(game_modes: "/v4/game_modes", "named", client => client.game_modes().query(&Query::new()));
+endpoint!(player_perspectives: "/v4/player_perspectives", "named", client => client.player_perspectives().query(&Query::new()));
+endpoint!(franchises: "/v4/franchises", "named", client => client.franchises().query(&Query::new()));
+endpoint!(collections: "/v4/collections", "named", client => client.collections().query(&Query::new()));
+endpoint!(keywords: "/v4/keywords", "named", client => client.keywords().query(&Query::new()));
+endpoint!(companies: "/v4/companies", "companies", client => client.companies().query(&Query::new()));
+endpoint!(involved_companies: "/v4/involved_companies", "involved-companies", client => client.involved_companies().query(&Query::new()));
+endpoint!(release_dates: "/v4/release_dates", "release-dates", client => client.release_dates().query(&Query::new()));
+endpoint!(game_videos: "/v4/game_videos", "game-videos", client => client.game_videos().query(&Query::new()));
+endpoint!(websites: "/v4/websites", "websites", client => client.websites().query(&Query::new()));
+endpoint!(alternative_names: "/v4/alternative_names", "alternative-names", client => client.alternative_names().query(&Query::new()));
+endpoint!(search: "/v4/search", "search", client => client.search().query(&Query::new()));
+endpoint!(any_endpoint: "/v4/game_engines", "named", client => client.endpoint::<Value>("game_engines").query(&Query::new()));

@@ -1,0 +1,4 @@
+[
+  { "id": 2200, "company": 421, "game": 1092, "developer": true, "publisher": false, "porting": false, "supporting": false },
+  { "id": 2201, "company": { "id": 70, "name": "Nintendo" }, "game": { "id": 1092, "name": "Donkey Kong Country 2" }, "publisher": true }
+]

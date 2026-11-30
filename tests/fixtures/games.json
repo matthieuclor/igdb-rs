@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1092,
+    "name": "Donkey Kong Country 2: Diddy's Kong Quest",
+    "slug": "donkey-kong-country-2-diddy-s-kong-quest",
+    "summary": "Diddy and Dixie set out to rescue Donkey Kong.",
+    "storyline": "K. Rool kidnapped Donkey Kong.",
+    "first_release_date": 816912000,
+    "cover": { "id": 94882, "image_id": "co217m", "width": 1153, "height": 1537 },
+    "artworks": [{ "id": 5001, "image_id": "ar3k1" }],
+    "screenshots": [7001, 7002],
+    "platforms": [{ "id": 19, "name": "Super Nintendo Entertainment System", "abbreviation": "SNES" }, 5],
+    "genres": [{ "id": 8, "name": "Platform", "slug": "platform" }],
+    "themes": [1],
+    "game_modes": [{ "id": 1, "name": "Single player" }],
+    "player_perspectives": [4],
+    "franchises": [{ "id": 60, "name": "Donkey Kong" }],
+    "collections": [237],
+    "keywords": [270, 1033],
+    "involved_companies": [
+      {
+        "id": 2200,
+        "company": { "id": 421, "name": "Rare", "slug": "rare" },
+        "developer": true,
+        "publisher": false,
+        "porting": false,
+        "supporting": false
+      }
+    ],
+    "release_dates": [{ "id": 3300, "date": 816912000, "human": "Nov 21, 1995", "y": 1995, "m": 11, "d": 21, "platform": 19, "release_region": { "id": 2, "region": "north_america" } }],
+    "videos": [{ "id": 900, "name": "Trailer", "video_id": "a1b2c3" }],
+    "websites": [{ "id": 77, "url": "https://en.wikipedia.org/wiki/Donkey_Kong_Country_2", "trusted": true, "type": { "id": 3, "type": "Wikipedia" } }],
+    "alternative_names": [{ "id": 12, "name": "Super Donkey Kong 2", "comment": "Japanese title" }],
+    "similar_games": [1090, 1091],
+    "total_rating": 87.4,
+    "total_rating_count": 245,
+    "rating": 86.1,
+    "rating_count": 230,
+    "aggregated_rating": 90,
+    "aggregated_rating_count": 15,
+    "game_type": { "id": 0, "type": "Main Game" },
+    "parent_game": null,
+    "version_parent": 1090,
+    "url": "https://www.igdb.com/games/donkey-kong-country-2-diddy-s-kong-quest"
+  },
+  { "id": 1093, "name": "Bare" }
+]

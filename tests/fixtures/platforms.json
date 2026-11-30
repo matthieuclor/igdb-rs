@@ -1,0 +1,15 @@
+[
+  {
+    "id": 19,
+    "name": "Super Nintendo Entertainment System",
+    "slug": "snes",
+    "abbreviation": "SNES",
+    "alternative_name": "Super Famicom",
+    "generation": 4,
+    "summary": "16-bit home console.",
+    "platform_logo": { "id": 196, "image_id": "pl5g" },
+    "platform_family": { "id": 5, "name": "Nintendo", "slug": "nintendo" },
+    "platform_type": 1,
+    "url": "https://www.igdb.com/platforms/snes"
+  }
+]
