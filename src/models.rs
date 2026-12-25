@@ -1,5 +1,5 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -51,8 +51,8 @@ pub struct Game {
     pub slug: Option<String>,
     pub summary: Option<String>,
     pub storyline: Option<String>,
-    #[serde(default, with = "chrono::serde::ts_seconds_option")]
-    pub first_release_date: Option<DateTime<Utc>>,
+    #[serde(default, with = "time::serde::timestamp::option")]
+    pub first_release_date: Option<OffsetDateTime>,
     pub cover: Option<Ref<Image>>,
     #[serde(default)]
     pub artworks: Vec<Ref<Image>>,
@@ -121,8 +121,8 @@ pub struct Company {
     pub description: Option<String>,
     pub country: Option<u32>,
     pub logo: Option<Ref<Image>>,
-    #[serde(default, with = "chrono::serde::ts_seconds_option")]
-    pub start_date: Option<DateTime<Utc>>,
+    #[serde(default, with = "time::serde::timestamp::option")]
+    pub start_date: Option<OffsetDateTime>,
     pub url: Option<String>,
 }
 
@@ -150,8 +150,8 @@ pub struct ReleaseRegion {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ReleaseDate {
     pub id: u64,
-    #[serde(default, with = "chrono::serde::ts_seconds_option")]
-    pub date: Option<DateTime<Utc>>,
+    #[serde(default, with = "time::serde::timestamp::option")]
+    pub date: Option<OffsetDateTime>,
     pub human: Option<String>,
     pub y: Option<i32>,
     pub m: Option<u32>,
@@ -193,8 +193,8 @@ pub struct SearchResult {
     pub name: Option<String>,
     pub alternative_name: Option<String>,
     pub description: Option<String>,
-    #[serde(default, with = "chrono::serde::ts_seconds_option")]
-    pub published_at: Option<DateTime<Utc>>,
+    #[serde(default, with = "time::serde::timestamp::option")]
+    pub published_at: Option<OffsetDateTime>,
     pub game: Option<Ref<Game>>,
     pub platform: Option<Ref<Platform>>,
     pub character: Option<Ref<Named>>,

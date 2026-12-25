@@ -9,7 +9,7 @@ Async Rust client for the [IGDB](https://www.igdb.com) API v4, with Twitch authe
 - Typed endpoints for games, covers, artworks, screenshots, platforms, platform logos, genres, themes, game modes, player perspectives, franchises, collections, keywords, companies, involved companies, release dates, game videos, websites, alternative names and search, each with `query` and `count`
 - Any other endpoint through `client.endpoint::<T>("name")`, with your own type or `serde_json::Value`
 - Expanded references (`cover.image_id`) or plain ids with the `Ref<T>` enum
-- Unix timestamps as `chrono::DateTime<Utc>`
+- Unix timestamps as `time::OffsetDateTime`
 - Image URL helpers for every IGDB size, with the `_2x` variant
 - Configurable timeout, dedicated rate limit error with `Retry-After`
 - `reqwest` with `rustls`, no OpenSSL, and no `reqwest` type in the public API

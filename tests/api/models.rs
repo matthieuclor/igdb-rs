@@ -1,6 +1,6 @@
-use chrono::{TimeZone, Utc};
 use igdb_rs::{Game, Query, Ref};
 use serde_json::json;
+use time::macros::datetime;
 use wiremock::{Mock, ResponseTemplate, matchers::path};
 
 use crate::common::mock_client;
@@ -44,10 +44,6 @@ async fn timestamps_are_unix_seconds() {
 
     assert_eq!(
         dates,
-        vec![
-            Utc.with_ymd_and_hms(1995, 11, 21, 0, 0, 0).single(),
-            None,
-            None
-        ]
+        vec![Some(datetime!(1995-11-21 0:00 UTC)), None, None]
     );
 }
