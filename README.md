@@ -11,8 +11,8 @@ Async Rust client for the [IGDB](https://www.igdb.com) API v4, with Twitch authe
 - Expanded references (`cover.image_id`) or plain ids with the `Ref<T>` enum
 - Unix timestamps as `time::OffsetDateTime`
 - Image URL helpers for every IGDB size, with the `_2x` variant
-- Configurable timeout, dedicated rate limit error with `Retry-After`
-- `reqwest` with `rustls`, no OpenSSL, and no `reqwest` type in the public API
+- Configurable timeout and HTTP client (proxy, connection settings), dedicated rate limit error with `Retry-After`
+- `reqwest` with `rustls`, no OpenSSL; its `Client` is only part of the public API to provide your own
 
 ## Installation
 
@@ -79,6 +79,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     Ok(())
 }
+```
+
+### Custom HTTP client
+
+Requests are sent with a default `reqwest::Client`. Pass your own, built with the same major version of `reqwest`, to route the requests to IGDB and Twitch through a proxy for example:
+
+```rust,no_run
+# fn example() -> Result<(), Box<dyn std::error::Error>> {
+let http = reqwest::Client::builder()
+    .proxy(reqwest::Proxy::all("http://127.0.0.1:8080")?)
+    .build()?;
+let client = igdb_rs::Client::new("id", "secret").http_client(http);
+# Ok(())
+# }
 ```
 
 ## API

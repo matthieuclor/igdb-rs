@@ -79,6 +79,13 @@ impl Client {
         self
     }
 
+    /// Sends the requests with this client instead of a default one, for its proxy or its connection
+    /// settings for example. [`Client::timeout`] still applies to each request.
+    pub fn http_client(mut self, http: reqwest::Client) -> Self {
+        self.http = http;
+        self
+    }
+
     pub(crate) async fn post<T: DeserializeOwned>(
         &self,
         path: &str,
