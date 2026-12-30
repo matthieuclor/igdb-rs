@@ -261,6 +261,30 @@ async fn slow_response_is_a_timeout() {
 }
 
 #[tokio::test]
+async fn sends_every_request_with_the_given_http_client() {
+    let (server, client) = bare_client().await;
+    let http = reqwest::Client::builder()
+        .user_agent("custom")
+        .build()
+        .unwrap();
+    let client = client.http_client(http);
+    Mock::given(path("/oauth2/token"))
+        .and(header("user-agent", "custom"))
+        .respond_with(token("token", 5_000_000))
+        .expect(1)
+        .mount(&server)
+        .await;
+    Mock::given(path("/v4/games"))
+        .and(header("user-agent", "custom"))
+        .respond_with(ok())
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    client.games().query(&Query::new()).await.unwrap();
+}
+
+#[tokio::test]
 async fn unreachable_server_is_a_network_error_without_the_secret() {
     let client = Client::with_base_urls(
         "id",
